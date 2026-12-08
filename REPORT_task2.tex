@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-nodecimaldot,es-noshorthands,es-tabla]{babel}
+\usepackage{lmodern}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+
+\lstset{basicstyle=\ttfamily\small, columns=fullflexible, keepspaces=true,
+        frame=single, rulecolor=\color{gray!50}, backgroundcolor=\color{gray!5}}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\XtX}{X^{\mathsf T}X}
+\newcommand{\Xty}{X^{\mathsf T}y}
+
+\title{HPC Tools --- Tarea 2\\[2pt]
+       \large Perfilado y optimización de la regresión lineal}
+\author{Albert Ceballos}
+\date{8 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\noindent Rama \code{task2}, partiendo del código de la Tarea~1 (rama \code{main}).
+Todos los tiempos son del FinisTerrae~III (FT3), salvo que se indique lo contrario.
+
+%----------------------------------------------------------------------------
+\section{Resumen}
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Caso ($N\times p$) & Tarea 1 & Tarea 2 & Speedup & Mejor caso (icc \code{-O3}, chol) \\
+ & \multicolumn{3}{c}{gcc \code{-O3}, gauss} & \\
+\midrule
+$20{,}000\times50$     & 0.237 s & 0.0060 s & \textbf{39$\times$}  & 0.0044 s \quad (\textbf{54$\times$}) \\
+$50{,}000\times300$    & 20.80 s & 0.405 s  & \textbf{51$\times$}  & 0.256 s \quad (\textbf{81$\times$}) \\
+$2{,}000\times2{,}000$ & 20.07 s & 2.447 s  & \textbf{8.2$\times$} & 0.837 s \quad (\textbf{24$\times$}) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Tiempo total, media de 5 ejecuciones. Cambios principales:
+\begin{itemize}
+  \item \code{compute\_XtX}: reordenar los bucles para recorrer la memoria de forma contigua,
+        aprovechar la simetría, \emph{blocking} y desenrollado.
+  \item \code{compute\_Xty}: reordenar los bucles (mismo motivo).
+  \item Nuevo resolutor de \textbf{Cholesky} (\code{chol}), con la mitad de operaciones que Gauss.
+\end{itemize}
+
+%----------------------------------------------------------------------------
+\section{Perfilado de la versión base}
+
+Midiendo el tiempo de cada parte (Tarea~1, gcc \code{-O3}), casi todo se va en calcular $\XtX$:
+
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Caso & $\XtX$ & $\Xty$ & Resolver & \% en $\XtX$ \\
+\midrule
+$20{,}000\times50$     & 0.234 s & 0.003 s & 0.0001 s & 99\,\% \\
+$50{,}000\times300$    & 20.75 s & 0.045 s & 0.004 s  & 99.8\,\% \\
+$2{,}000\times2{,}000$ & 18.64 s & 0.008 s & 1.43 s   & 93\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{¿Por qué es lento?} La versión base calcula cada elemento como un producto escalar de dos columnas:
+\begin{lstlisting}[language=C]
+for a: for b: for i: sum += X[i*p + a] * X[i*p + b];
+\end{lstlisting}
+El bucle interno recorre $X$ \textbf{por columnas}, saltando $p$ elementos cada vez. Cada acceso cae en una
+línea de caché distinta y solo se aprovecha 1 de cada 8 \code{double}. Además, como es una suma acumulada
+(\code{sum +=}) con accesos no contiguos, gcc no la vectoriza a \code{-O3} (lo confirma \code{-fopt-info-vec}).
+
+Cachegrind lo confirma (medido en local, $N=4000$, $p=400$, solo \code{compute\_XtX}):
+
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+ & Fallos de L1 en lectura & Tasa de fallos \\
+\midrule
+Versión base     & 1,267\,M & \textbf{99\,\%} \\
+Versión optimizada & 10.3\,M & 3.5\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%----------------------------------------------------------------------------
+\section{Optimizaciones}
+
+\subsection{\code{compute\_XtX} (\code{gemm.c})}
+
+\begin{enumerate}
+  \item \textbf{Intercambio de bucles (i-a-b).} Se recorre $X$ fila a fila y se suma cada fila a $\XtX$:
+\begin{lstlisting}[language=C]
+for i: for a: for b>=a: XtX[a][b] += X[i][a] * X[i][b];
+\end{lstlisting}
+        Ahora el bucle interno recorre memoria \textbf{contigua} y ya no es una suma acumulada,
+        así que el compilador lo \textbf{vectoriza a \code{-O3}}.
+  \item \textbf{Simetría.} $\XtX$ es simétrica: solo se calcula la mitad superior y se copia abajo
+        (la mitad de operaciones).
+  \item \textbf{Blocking.} Se trabaja con bloques de 32 filas de $\XtX$, que caben en la caché L2
+        mientras se recorre $X$ entero.
+  \item \textbf{Desenrollado $\times4$.} Se procesan 4 filas de $X$ a la vez, así cada elemento de $\XtX$
+        se lee y escribe 4 veces menos.
+  \item \textbf{\code{restrict}.} Indica al compilador que los punteros no se solapan, y se ahorra comprobarlo.
+\end{enumerate}
+
+Resultado (gcc \code{-O3}): $\XtX$ pasa de 20.75\,s a 0.39\,s en el caso 2 y de 18.64\,s a 0.86\,s en el caso 3.
+
+\subsection{\code{compute\_Xty} (\code{gemv.c})}
+
+El mismo intercambio de bucles: recorrer $X$ por filas en vez de por columnas.
+Pasa de 0.045\,s a 0.009\,s en el caso 2.
+
+\subsection{Resolutores (\code{gaussian.c})}
+
+\begin{itemize}
+  \item \code{restrict} en la actualización de filas de Gauss y Gauss-Jordan.
+  \item \textbf{Nuevo resolutor de Cholesky.} Como $\XtX$ es simétrica definida positiva, se puede
+        factorizar como $\XtX = LL^{\mathsf T}$. Hace unas $p^3/3$ operaciones (Gauss $2p^3/3$,
+        Gauss-Jordan $p^3$) y no necesita pivotar.
+\end{itemize}
+
+Una vez optimizado $\XtX$, en el caso 3 lo que más tarda pasa a ser el resolutor. Tiempo de resolver en el
+caso 3 ($p=2000$):
+
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{gcc} & \multicolumn{2}{c}{icc} & \multicolumn{2}{c}{icx} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Resolutor & \code{-O3} & \code{-Ofast} & \code{-O3} & \code{-Ofast} & \code{-O3} & \code{-Ofast} \\
+\midrule
+Gauss-Jordan & 2.59 & 3.00 & 1.42 & 2.53 & 2.39 & 1.92 \\
+Gauss        & 1.59 & 1.90 & 0.89 & 1.51 & 1.62 & 1.19 \\
+Cholesky     & 2.08 & 0.68 & \textbf{0.36} & 0.44 & 0.42 & 0.47 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Con gcc \code{-O3}, Cholesky es \textbf{más lento} que Gauss: sus bucles son sumas acumuladas y gcc
+no puede reordenarlas sin \code{-ffast-math}. Con \code{-Ofast} sí lo hace y baja a 0.68\,s.
+icc e icx ya reordenan esas sumas por defecto, así que con ellos Cholesky es el más rápido desde \code{-O3}.
+
+%----------------------------------------------------------------------------
+\section{\code{-Ofast} y corrección}
+
+\begin{itemize}
+  \item En $\XtX$ y $\Xty$, \code{-Ofast} casi no cambia nada: tras reordenar los bucles ya vectorizan a \code{-O3}.
+  \item Con gcc solo ayuda a Cholesky. Con icc empeora todos los resolutores del caso 3 (no lo investigamos).
+  \item El resultado es correcto en todos los casos: el error frente a $\beta_{\text{real}}$ es el mismo que en la
+        Tarea~1 con todos los compiladores y opciones. Con ruido 0 el error es 0.000000 con los tres resolutores.
+  \item En el caso 3 el error es grande (unos 30) también en la Tarea~1. No es un fallo: con $N=p$ no hay
+        datos de sobra para promediar el ruido.
+\end{itemize}
+
+%----------------------------------------------------------------------------
+\section{Resultados en FT3}
+
+Nodos Ice Lake (Xeon 8352Y) de la cola por defecto, \code{-march=native}, compilando dentro de cada job.
+gcc-10.1.0, icc e icx 2021.3.0. Media de 5 ejecuciones, en segundos. Los datos completos (también el
+tiempo de cada parte) están en \code{results\_ft3/}.
+
+\paragraph{Tarea 1 (referencia, gcc \code{-O3}).}
+Caso 1: 0.237 (gauss), 0.241 (gj).\quad
+Caso 2: 20.80 (gauss), 20.99 (gj).\quad
+Caso 3: 20.07 (gauss), 21.35 (gj).
+
+\paragraph{Tarea 2: tiempo total.}
+
+\begin{center}
+\begin{tabular}{llrrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{gcc} & \multicolumn{2}{c}{icc} & \multicolumn{2}{c}{icx} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Caso & Resolutor & \code{-O3} & \code{-Ofast} & \code{-O3} & \code{-Ofast} & \code{-O3} & \code{-Ofast} \\
+\midrule
+1: $20{,}000\times50$ & gauss & 0.006 & 0.007 & 0.004 & 0.005 & 0.005 & 0.005 \\
+                      & gj    & 0.006 & 0.007 & 0.004 & 0.005 & 0.005 & 0.005 \\
+                      & chol  & 0.006 & 0.007 & 0.004 & 0.005 & 0.005 & 0.005 \\
+\midrule
+2: $50{,}000\times300$ & gauss & 0.405 & 0.413 & 0.257 & 0.261 & 0.325 & 0.331 \\
+                       & gj    & 0.406 & 0.427 & 0.258 & 0.263 & 0.328 & 0.332 \\
+                       & chol  & 0.406 & 0.455 & 0.256 & 0.261 & 0.334 & 0.330 \\
+\midrule
+3: $2{,}000\times2{,}000$ & gauss & 2.447 & 2.756 & 1.367 & 2.013 & 2.223 & 1.799 \\
+                          & gj    & 3.446 & 3.863 & 1.891 & 3.032 & 2.992 & 2.521 \\
+                          & chol  & 2.938 & 1.542 & \textbf{0.837} & 0.949 & 1.017 & 1.071 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+%----------------------------------------------------------------------------
+\section{Cómo reproducirlo}
+
+\begin{lstlisting}[language=bash]
+make CC=gcc OPT=-O3                 # o icc / icx, -Ofast
+./linreg 2000 2000 42 0.5 chol      # resolutor: gauss | gj | chol
+./submit_all.sh 5                   # en FT3: 6 jobs (gcc/icc/icx x O3/Ofast)
+python3 parse_results.py > results.md
+\end{lstlisting}
+
+\end{document}

@@ -1,0 +1,361 @@
+# compiler=icx opt=O3 host=c201-17 date=2026-12-08T19:14:53+01:00
+-- compiler=icx opt=O3 N=20000 p=50 solver=gauss rep=1 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004875 s
+Time Xty:   0.000391 s
+Time solve: 0.000038 s
+Time total: 0.005304 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gauss rep=2 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004859 s
+Time Xty:   0.000420 s
+Time solve: 0.000035 s
+Time total: 0.005315 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gauss rep=3 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004902 s
+Time Xty:   0.000349 s
+Time solve: 0.000032 s
+Time total: 0.005284 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gauss rep=4 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004930 s
+Time Xty:   0.000395 s
+Time solve: 0.000029 s
+Time total: 0.005355 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gauss rep=5 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004908 s
+Time Xty:   0.000343 s
+Time solve: 0.000031 s
+Time total: 0.005282 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gj rep=1 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004871 s
+Time Xty:   0.000385 s
+Time solve: 0.000042 s
+Time total: 0.005298 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gj rep=2 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004860 s
+Time Xty:   0.000379 s
+Time solve: 0.000041 s
+Time total: 0.005280 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gj rep=3 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004870 s
+Time Xty:   0.000340 s
+Time solve: 0.000039 s
+Time total: 0.005249 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gj rep=4 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004863 s
+Time Xty:   0.000337 s
+Time solve: 0.000040 s
+Time total: 0.005239 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=gj rep=5 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004879 s
+Time Xty:   0.000356 s
+Time solve: 0.000038 s
+Time total: 0.005274 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=chol rep=1 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004943 s
+Time Xty:   0.000388 s
+Time solve: 0.000036 s
+Time total: 0.005367 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=chol rep=2 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004875 s
+Time Xty:   0.000361 s
+Time solve: 0.000034 s
+Time total: 0.005270 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=chol rep=3 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004852 s
+Time Xty:   0.000396 s
+Time solve: 0.000033 s
+Time total: 0.005281 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=chol rep=4 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004850 s
+Time Xty:   0.000342 s
+Time solve: 0.000032 s
+Time total: 0.005225 s
+-- compiler=icx opt=O3 N=20000 p=50 solver=chol rep=5 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.004858 s
+Time Xty:   0.000325 s
+Time solve: 0.000033 s
+Time total: 0.005216 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gauss rep=1 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.315306 s
+Time Xty:   0.008406 s
+Time solve: 0.002350 s
+Time total: 0.326062 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gauss rep=2 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.314385 s
+Time Xty:   0.007988 s
+Time solve: 0.002340 s
+Time total: 0.324714 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gauss rep=3 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.314941 s
+Time Xty:   0.008015 s
+Time solve: 0.002333 s
+Time total: 0.325288 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gauss rep=4 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.314470 s
+Time Xty:   0.008066 s
+Time solve: 0.002344 s
+Time total: 0.324880 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gauss rep=5 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.315007 s
+Time Xty:   0.007993 s
+Time solve: 0.002328 s
+Time total: 0.325328 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gj rep=1 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.315230 s
+Time Xty:   0.008419 s
+Time solve: 0.003487 s
+Time total: 0.327135 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gj rep=2 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.314495 s
+Time Xty:   0.007856 s
+Time solve: 0.003458 s
+Time total: 0.325810 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gj rep=3 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.316302 s
+Time Xty:   0.008015 s
+Time solve: 0.003482 s
+Time total: 0.327799 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gj rep=4 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.315253 s
+Time Xty:   0.007999 s
+Time solve: 0.003459 s
+Time total: 0.326711 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=gj rep=5 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.318650 s
+Time Xty:   0.010334 s
+Time solve: 0.003557 s
+Time total: 0.332541 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=chol rep=1 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.325892 s
+Time Xty:   0.009317 s
+Time solve: 0.001476 s
+Time total: 0.336685 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=chol rep=2 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.319317 s
+Time Xty:   0.010326 s
+Time solve: 0.001498 s
+Time total: 0.331140 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=chol rep=3 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.325164 s
+Time Xty:   0.009336 s
+Time solve: 0.001466 s
+Time total: 0.335965 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=chol rep=4 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.318990 s
+Time Xty:   0.010192 s
+Time solve: 0.001484 s
+Time total: 0.330666 s
+-- compiler=icx opt=O3 N=50000 p=300 solver=chol rep=5 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   0.325748 s
+Time Xty:   0.009014 s
+Time solve: 0.001473 s
+Time total: 0.336235 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gauss rep=1 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.592636 s
+Time Xty:   0.002159 s
+Time solve: 1.711085 s
+Time total: 2.305880 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gauss rep=2 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.594800 s
+Time Xty:   0.002209 s
+Time solve: 1.809363 s
+Time total: 2.406372 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gauss rep=3 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.599452 s
+Time Xty:   0.002871 s
+Time solve: 1.616289 s
+Time total: 2.218613 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gauss rep=4 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.594129 s
+Time Xty:   0.002149 s
+Time solve: 1.442385 s
+Time total: 2.038663 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gauss rep=5 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.610524 s
+Time Xty:   0.002690 s
+Time solve: 1.532463 s
+Time total: 2.145676 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gj rep=1 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.615270 s
+Time Xty:   0.002755 s
+Time solve: 2.533609 s
+Time total: 3.151633 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gj rep=2 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.610952 s
+Time Xty:   0.002836 s
+Time solve: 2.543020 s
+Time total: 3.156807 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gj rep=3 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.611269 s
+Time Xty:   0.002649 s
+Time solve: 2.338679 s
+Time total: 2.952597 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gj rep=4 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.590483 s
+Time Xty:   0.002104 s
+Time solve: 2.234446 s
+Time total: 2.827032 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=gj rep=5 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288209
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.592926 s
+Time Xty:   0.002258 s
+Time solve: 2.275531 s
+Time total: 2.870714 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=chol rep=1 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 30.288208
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.590164 s
+Time Xty:   0.002145 s
+Time solve: 0.410620 s
+Time total: 1.002928 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=chol rep=2 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 30.288208
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.589993 s
+Time Xty:   0.002145 s
+Time solve: 0.430397 s
+Time total: 1.022535 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=chol rep=3 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 30.288208
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.591808 s
+Time Xty:   0.002202 s
+Time solve: 0.428268 s
+Time total: 1.022277 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=chol rep=4 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 30.288208
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.592267 s
+Time Xty:   0.002176 s
+Time solve: 0.426724 s
+Time total: 1.021166 s
+-- compiler=icx opt=O3 N=2000 p=2000 solver=chol rep=5 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=chol
+Max |beta - beta_true|: 30.288208
+RMS |beta - beta_true|: 8.956684
+Time XtX:   0.594985 s
+Time Xty:   0.002130 s
+Time solve: 0.421106 s
+Time total: 1.018222 s

@@ -1,6 +1,9 @@
 linreg
 bin/
+logs/
+results/
 *.o
+cachegrind.out.*
 slurm-*.out
 *.aux
 *.log
