@@ -86,7 +86,8 @@ static void check_solution(const double *beta, const double *beta_true, int p) {
  * ---------------------------------------------------------------------- */
 int main(int argc, char **argv) {
   if (argc < 3) {
-    fprintf(stderr, "Usage: %s N p [seed] [noise_std]\n", argv[0]);
+    fprintf(stderr, "Usage: %s N p [seed] [noise_std] [solver]\n", argv[0]);
+    fprintf(stderr, "  solver: gauss (default, Gaussian elimination) | gj (Gauss-Jordan)\n");
     return 1;
   }
 
@@ -94,8 +95,20 @@ int main(int argc, char **argv) {
   int p = atoi(argv[2]);
   unsigned int seed = (argc > 3) ? (unsigned int)atoi(argv[3]) : 42u;
   double noise_std = (argc > 4) ? atof(argv[4]) : 0.5;
+  const char *solver_name = (argc > 5) ? argv[5] : "gauss";
 
-  printf("Config: N=%d p=%d seed=%u noise_std=%.3f\n", N, p, seed, noise_std);
+  void (*solve)(const double *, const double *, double *, int);
+  if (strcmp(solver_name, "gauss") == 0) {
+    solve = gaussian_elimination_solve;
+  } else if (strcmp(solver_name, "gj") == 0) {
+    solve = gauss_jordan_solve;
+  } else {
+    fprintf(stderr, "Unknown solver '%s' (use 'gauss' or 'gj')\n", solver_name);
+    return 1;
+  }
+
+  printf("Config: N=%d p=%d seed=%u noise_std=%.3f solver=%s\n",
+         N, p, seed, noise_std, solver_name);
 
   rng_seed(seed);
 
@@ -123,13 +136,15 @@ int main(int argc, char **argv) {
   compute_Xty(X, y, Xty, N, p);
   timestamp(&t2);
 
-  gaussian_elimination_solve(XtX, Xty, beta, p);
+  solve(XtX, Xty, beta, p);
   timestamp(&t3);
 
   check_solution(beta, beta_true, p);
 
-  // Print times:
-  // printf("Time taken by ...: %.2f s\n", diff_seconds(&t1, &t0));
+  printf("Time XtX:   %.6f s\n", diff_seconds(&t0, &t1));
+  printf("Time Xty:   %.6f s\n", diff_seconds(&t1, &t2));
+  printf("Time solve: %.6f s\n", diff_seconds(&t2, &t3));
+  printf("Time total: %.6f s\n", diff_seconds(&t0, &t3));
 
   free(X);
   free(beta_true);

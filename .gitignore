@@ -1,0 +1,4 @@
+linreg
+bin/
+*.o
+slurm-*.out
