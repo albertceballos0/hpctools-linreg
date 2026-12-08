@@ -2,3 +2,7 @@ linreg
 bin/
 *.o
 slurm-*.out
+*.aux
+*.log
+*.out
+*.toc

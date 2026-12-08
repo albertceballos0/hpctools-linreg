@@ -1,0 +1,277 @@
+slurmstepd: info: Setting TMPDIR to /scratch/12450435. Previous errors about TMPDIR can be discarded
+== Compilando con CC=icc OPT=-Ofast ==
+rm -f linreg
+rm -rf bin
+icc -std=gnu11 -Ofast -march=native -o linreg linreg.c gemm.c gemv.c gaussian.c rng.c -lm
+== N=20000 p=50 solver=gauss ==
+-- rep 1 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.232822 s
+Time Xty:   0.002348 s
+Time solve: 0.000070 s
+Time total: 0.235239 s
+-- rep 2 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.234386 s
+Time Xty:   0.002395 s
+Time solve: 0.000066 s
+Time total: 0.236847 s
+-- rep 3 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.236590 s
+Time Xty:   0.002376 s
+Time solve: 0.000065 s
+Time total: 0.239032 s
+-- rep 4 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.234816 s
+Time Xty:   0.002315 s
+Time solve: 0.000062 s
+Time total: 0.237193 s
+-- rep 5 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.231759 s
+Time Xty:   0.002337 s
+Time solve: 0.000066 s
+Time total: 0.234162 s
+== N=20000 p=50 solver=gj ==
+-- rep 1 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.231599 s
+Time Xty:   0.002335 s
+Time solve: 0.000083 s
+Time total: 0.234017 s
+-- rep 2 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.231692 s
+Time Xty:   0.002323 s
+Time solve: 0.000075 s
+Time total: 0.234091 s
+-- rep 3 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.231972 s
+Time Xty:   0.002324 s
+Time solve: 0.000075 s
+Time total: 0.234371 s
+-- rep 4 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.231701 s
+Time Xty:   0.002323 s
+Time solve: 0.000073 s
+Time total: 0.234098 s
+-- rep 5 --
+Config: N=20000 p=50 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.008139
+RMS |beta - beta_true|: 0.003066
+Time XtX:   0.231673 s
+Time Xty:   0.002324 s
+Time solve: 0.000076 s
+Time total: 0.234073 s
+== N=50000 p=300 solver=gauss ==
+-- rep 1 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.646207 s
+Time Xty:   0.041414 s
+Time solve: 0.002203 s
+Time total: 20.689824 s
+-- rep 2 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.642851 s
+Time Xty:   0.041166 s
+Time solve: 0.002180 s
+Time total: 20.686197 s
+-- rep 3 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.603257 s
+Time Xty:   0.041694 s
+Time solve: 0.002165 s
+Time total: 20.647116 s
+-- rep 4 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.632649 s
+Time Xty:   0.041713 s
+Time solve: 0.002157 s
+Time total: 20.676519 s
+-- rep 5 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.168143 s
+Time Xty:   0.040746 s
+Time solve: 0.002199 s
+Time total: 20.211088 s
+== N=50000 p=300 solver=gj ==
+-- rep 1 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.042982 s
+Time Xty:   0.040892 s
+Time solve: 0.003294 s
+Time total: 20.087169 s
+-- rep 2 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.227668 s
+Time Xty:   0.040866 s
+Time solve: 0.003282 s
+Time total: 20.271816 s
+-- rep 3 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.073245 s
+Time Xty:   0.041029 s
+Time solve: 0.003292 s
+Time total: 20.117566 s
+-- rep 4 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   21.442605 s
+Time Xty:   0.041529 s
+Time solve: 0.003269 s
+Time total: 21.487402 s
+-- rep 5 --
+Config: N=50000 p=300 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 0.007840
+RMS |beta - beta_true|: 0.002276
+Time XtX:   20.174913 s
+Time Xty:   0.041137 s
+Time solve: 0.003280 s
+Time total: 20.219330 s
+== N=2000 p=2000 solver=gauss ==
+-- rep 1 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288210
+RMS |beta - beta_true|: 8.956685
+Time XtX:   19.050942 s
+Time Xty:   0.006093 s
+Time solve: 1.062014 s
+Time total: 20.119049 s
+-- rep 2 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288210
+RMS |beta - beta_true|: 8.956685
+Time XtX:   17.428997 s
+Time Xty:   0.007872 s
+Time solve: 1.262515 s
+Time total: 18.699384 s
+-- rep 3 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288210
+RMS |beta - beta_true|: 8.956685
+Time XtX:   18.113788 s
+Time Xty:   0.006878 s
+Time solve: 1.102471 s
+Time total: 19.223137 s
+-- rep 4 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288210
+RMS |beta - beta_true|: 8.956685
+Time XtX:   18.703802 s
+Time Xty:   0.005633 s
+Time solve: 1.055548 s
+Time total: 19.764983 s
+-- rep 5 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gauss
+Max |beta - beta_true|: 30.288210
+RMS |beta - beta_true|: 8.956685
+Time XtX:   17.590097 s
+Time Xty:   0.007516 s
+Time solve: 1.162557 s
+Time total: 18.760170 s
+== N=2000 p=2000 solver=gj ==
+-- rep 1 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288211
+RMS |beta - beta_true|: 8.956685
+Time XtX:   17.527416 s
+Time Xty:   0.006363 s
+Time solve: 1.830684 s
+Time total: 19.364463 s
+-- rep 2 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288211
+RMS |beta - beta_true|: 8.956685
+Time XtX:   18.500170 s
+Time Xty:   0.006413 s
+Time solve: 1.712598 s
+Time total: 20.219181 s
+-- rep 3 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288211
+RMS |beta - beta_true|: 8.956685
+Time XtX:   18.608772 s
+Time Xty:   0.005576 s
+Time solve: 1.605061 s
+Time total: 20.219408 s
+-- rep 4 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288211
+RMS |beta - beta_true|: 8.956685
+Time XtX:   17.551663 s
+Time Xty:   0.008376 s
+Time solve: 2.222257 s
+Time total: 19.782297 s
+-- rep 5 --
+Config: N=2000 p=2000 seed=42 noise_std=0.500 solver=gj
+Max |beta - beta_true|: 30.288211
+RMS |beta - beta_true|: 8.956685
+Time XtX:   17.275276 s
+Time Xty:   0.007267 s
+Time solve: 1.923732 s
+Time total: 19.206275 s
+
+*****************************************************************************
+*                                                                           *
+*                    JOB EFFICIENCY REPORT (seff 12450435)                   *
+*                                                                           *
+*****************************************************************************
+
+Job ID: 12450435
+Cluster: finisterrae3
+User/Group: curso382/ulc
+State: COMPLETED (exit code 0)
+Cores: 1
+CPU Utilized: 00:06:47
+CPU Efficiency: 98.79% of 00:06:52 core-walltime
+Job Wall-clock time: 00:06:52
+Memory Utilized: 115.99 MB
+Memory Efficiency: 1.42% of 8.00 GB
+
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ ++   Memory Efficiency is too small. Please review the requested memory. ++
+ ++ It seems that you do not need that much memory so we recommend        ++
+ ++ requesting less memory in other similar jobs.                         ++
+ +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 
+*****************************************************************************
+
