@@ -52,6 +52,14 @@ static void swap_rows(double *aug, int cols, int r1, int r2) {
   }
 }
 
+/* Row update r -= factor * k over columns [c0, cols). restrict tells the
+ * compiler rows r and k never overlap, so it vectorizes without the runtime
+ * aliasing check (loop versioning) GCC inserted in the baseline. */
+static inline void axpy_row(double *restrict dst, const double *restrict src,
+                            double factor, int n) {
+  for (int c = 0; c < n; c++) dst[c] -= factor * src[c];
+}
+
 static int pivot_row(const double *aug, int cols, int p, int k) {
   int piv = k;
   double best = fabs(aug[k * cols + k]);
@@ -80,9 +88,7 @@ void gaussian_elimination_solve(const double *XtX, const double *Xty,
     for (int r = k + 1; r < p; r++) {
       double factor = aug[r * cols + k] / pivot;
       if (factor == 0.0) continue;
-      for (int c = k; c < cols; c++) {
-        aug[r * cols + c] -= factor * aug[k * cols + c];
-      }
+      axpy_row(aug + r * cols + k, aug + k * cols + k, factor, cols - k);
     }
   }
 
@@ -124,9 +130,7 @@ void gauss_jordan_solve(const double *XtX, const double *Xty,
       if (r == k) continue;
       double factor = aug[r * cols + k];
       if (factor == 0.0) continue;
-      for (int c = k; c < cols; c++) {
-        aug[r * cols + c] -= factor * aug[k * cols + c];
-      }
+      axpy_row(aug + r * cols + k, aug + k * cols + k, factor, cols - k);
     }
   }
 
@@ -135,4 +139,57 @@ void gauss_jordan_solve(const double *XtX, const double *Xty,
   }
 
   free(aug);
+}
+
+/* -------------------------------------------------------------------------
+ * cholesky_solve (Task 2)
+ *
+ * XtX is symmetric positive definite, so it can be factorized as
+ * XtX = L * L^T (Cholesky) with ~p^3/3 flops, half of Gaussian
+ * elimination (~2p^3/3) and a third of Gauss-Jordan (~p^3), with no
+ * pivoting needed. Then L z = Xty (forward) and L^T beta = z (backward).
+ *
+ * L is stored row-major in a p x p buffer; the inner products run over
+ * contiguous rows of L. At -O3 GCC can only vectorize these reductions as
+ * in-order ("fold-left") reductions, which keeps the exact FP summation
+ * order but is slow; with -Ofast (-ffast-math) it reassociates the sum
+ * into independent vector accumulators, which is why Cholesky benefits
+ * from -Ofast much more than the other kernels.
+ * ---------------------------------------------------------------------- */
+void cholesky_solve(const double *XtX, const double *Xty,
+                    double *beta, int p) {
+  double *restrict L = calloc((size_t)p * p, sizeof(double));
+  double *restrict z = malloc((size_t)p * sizeof(double));
+
+  for (int i = 0; i < p; i++) {
+    const double *restrict Li = L + (size_t)i * p;
+    for (int j = 0; j <= i; j++) {
+      const double *restrict Lj = L + (size_t)j * p;
+      double s = XtX[(size_t)i * p + j];
+      for (int k = 0; k < j; k++) s -= Li[k] * Lj[k];
+      if (i == j)
+        L[(size_t)i * p + i] = sqrt(s);
+      else
+        L[(size_t)i * p + j] = s / Lj[j];
+    }
+  }
+
+  /* forward: L z = Xty */
+  for (int i = 0; i < p; i++) {
+    const double *restrict Li = L + (size_t)i * p;
+    double s = Xty[i];
+    for (int k = 0; k < i; k++) s -= Li[k] * z[k];
+    z[i] = s / Li[i];
+  }
+  /* backward: L^T beta = z  (column access of L -> axpy form, row-wise) */
+  for (int i = 0; i < p; i++) beta[i] = z[i];
+  for (int i = p - 1; i >= 0; i--) {
+    const double *restrict Li = L + (size_t)i * p;
+    beta[i] /= Li[i];
+    const double bi = beta[i];
+    for (int k = 0; k < i; k++) beta[k] -= Li[k] * bi;
+  }
+
+  free(L);
+  free(z);
 }

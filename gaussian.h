@@ -3,3 +3,6 @@ void gaussian_elimination_solve(const double *XtX, const double *Xty,
 
 void gauss_jordan_solve(const double *XtX, const double *Xty,
                         double *beta, int p);
+
+void cholesky_solve(const double *XtX, const double *Xty,
+                    double *beta, int p);

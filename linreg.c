@@ -87,7 +87,7 @@ static void check_solution(const double *beta, const double *beta_true, int p) {
 int main(int argc, char **argv) {
   if (argc < 3) {
     fprintf(stderr, "Usage: %s N p [seed] [noise_std] [solver]\n", argv[0]);
-    fprintf(stderr, "  solver: gauss (default, Gaussian elimination) | gj (Gauss-Jordan)\n");
+    fprintf(stderr, "  solver: gauss (default, Gaussian elimination) | gj (Gauss-Jordan) | chol (Cholesky)\n");
     return 1;
   }
 
@@ -102,8 +102,10 @@ int main(int argc, char **argv) {
     solve = gaussian_elimination_solve;
   } else if (strcmp(solver_name, "gj") == 0) {
     solve = gauss_jordan_solve;
+  } else if (strcmp(solver_name, "chol") == 0) {
+    solve = cholesky_solve;
   } else {
-    fprintf(stderr, "Unknown solver '%s' (use 'gauss' or 'gj')\n", solver_name);
+    fprintf(stderr, "Unknown solver '%s' (use 'gauss', 'gj' or 'chol')\n", solver_name);
     return 1;
   }
 
